@@ -229,6 +229,7 @@ footer b{color:var(--ink)}
     <input type="hidden" name="from_name" value="Smart Invoice and Quote Generator website">
     <input type="hidden" name="redirect" value="https://antoraj72-gif.github.io/Invoice-Quote-Maker-Home/?sent=1#trial">
     <input type="hidden" name="email" id="replyEmail" disabled>
+    <input type="hidden" name="Reply on WhatsApp (tap to open)" id="replyWa" disabled>
     <div class="hp" aria-hidden="true"><label for="botcheck">Leave empty</label><input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off"></div>
     <button class="cta" type="submit">Get free trial</button>
     <p class="note">Your details come to us by email through Web3Forms, a form service. We use them only to send your trial and answer your questions.</p>
@@ -265,7 +266,7 @@ footer b{color:var(--ink)}
 <script>
 (function () {
   var f = document.getElementById('trialForm'), c = document.getElementById('contact'), box = document.getElementById('f-contact');
-  var btn = f.querySelector('button[type=submit]'), fail = document.getElementById('fail'), pop = document.getElementById('sentPop'), msg = document.getElementById('sentMsg'), re = document.getElementById('replyEmail');
+  var btn = f.querySelector('button[type=submit]'), fail = document.getElementById('fail'), pop = document.getElementById('sentPop'), msg = document.getElementById('sentMsg'), re = document.getElementById('replyEmail'), wa = document.getElementById('replyWa');
   function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()); }
   function showPop(contact) {
     msg.textContent = contact ? 'Thank you. We will contact you on ' + contact + ' soon to start your free trial.' : 'Thank you. We will contact you soon to start your free trial.';
@@ -288,6 +289,12 @@ footer b{color:var(--ink)}
     if (f.getAttribute('data-paused') === '1') { document.getElementById('paused').classList.add('on'); return; }
     var contact = c.value.trim();
     if (isEmail(contact)) { re.value = contact; re.disabled = false; } else { re.value = ''; re.disabled = true; }
+    wa.value = ''; wa.disabled = true;
+    if (!isEmail(contact)) {
+      var num = contact.replace(/[\s()+-]/g, '').replace(/^(91|0)(?=\d{10}$)/, ''), who = document.getElementById('name').value.trim();
+      var text = 'Hello' + (who ? ' ' + who : '') + ', thank you for requesting the free trial of Smart Invoice and Quote Generator. We have received your request.\n\nTo start: open https://antoraj72-gif.github.io/Invoice-Quote-Maker/ , tap "Set up this device" and send your Device ID here. We will send your 14-day trial key.';
+      wa.value = 'https://wa.me/91' + num + '?text=' + encodeURIComponent(text); wa.disabled = false;
+    }
     var data = new FormData(f);
     data.delete('redirect');
     btn.disabled = true; btn.textContent = 'Sending...';
@@ -295,7 +302,7 @@ footer b{color:var(--ink)}
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j || !j.success) throw new Error('not sent');
-        f.reset(); re.disabled = true; showPop(contact);
+        f.reset(); re.disabled = true; wa.disabled = true; showPop(contact);
       })
       .catch(function () { fail.classList.add('on'); })
       .then(function () { btn.disabled = false; btn.textContent = 'Get free trial'; });
