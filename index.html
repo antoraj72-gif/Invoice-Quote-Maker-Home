@@ -191,7 +191,7 @@ footer b{color:var(--ink)}
       <li><b>Made in Coimbatore, Tamil Nadu.</b></li>
     </ul>
   </div>
-  <form class="form" id="trialForm" action="https://api.web3forms.com/submit" data-paused="1" method="POST" novalidate>
+  <form class="form" id="trialForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
     <div class="thanks" id="thanks" role="status">Thank you. We have your request and will reply soon.</div>
     <div class="paused" id="paused" role="status">Trial requests open again shortly. Please check back soon.</div>
     <h3>Request your free trial</h3>
@@ -213,7 +213,7 @@ footer b{color:var(--ink)}
       <label for="city">City <i>(optional)</i></label>
       <input id="city" name="City" type="text" autocomplete="address-level2">
     </div>
-    <input type="hidden" name="access_key" value="__WEB3FORMS_KEY__">
+    <input type="hidden" name="access_key" value="01768ce9-0e2f-47f3-8127-fd7850f5828a">
     <input type="hidden" name="subject" value="New free-trial request: Smart Invoice and Quote Generator">
     <input type="hidden" name="from_name" value="Smart Invoice and Quote Generator website">
     <input type="hidden" name="redirect" value="https://antoraj72-gif.github.io/Invoice-Quote-Maker-Home/?sent=1#trial">
@@ -254,7 +254,7 @@ footer b{color:var(--ink)}
   c.addEventListener('input', function () { if (box.classList.contains('bad') && valid(c.value)) box.classList.remove('bad'); });
   f.addEventListener('submit', function (e) {
     if (!valid(c.value)) { e.preventDefault(); box.classList.add('bad'); c.focus(); return; }
-    if (f.getAttribute('data-paused') === '1' || /__WEB3FORMS_KEY__/.test(f.access_key.value)) { e.preventDefault(); document.getElementById('paused').classList.add('on'); }
+    if (f.getAttribute('data-paused') === '1') { e.preventDefault(); document.getElementById('paused').classList.add('on'); }
   });
 })();
 </script>
