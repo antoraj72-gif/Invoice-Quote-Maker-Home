@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action https://api.web3forms.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action https://api.web3forms.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Smart Invoice and Quote Generator | GST quotes on WhatsApp for dealers</title>
 <meta name="description" content="For appliance and electronics dealers. Say what the customer wants and a ready GST quotation goes out on WhatsApp. Works offline. Free 14-day trial. Coimbatore, Tamil Nadu.">
@@ -94,6 +94,16 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .thanks{display:none;background:#E9F6EC;border:1px solid #B8E0C2;color:var(--ok);border-radius:10px;padding:14px;margin-bottom:12px;font-weight:600}
 .thanks.on{display:block}
+.fail{display:none;background:#FDECEA;border:1px solid #F4C7C3;color:var(--bad);border-radius:10px;padding:14px;margin-bottom:12px;font-weight:600}
+.fail.on{display:block}
+.pop{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(22,24,29,.55)}
+.pop.on{display:flex}
+.pop-card{background:var(--paper);border-radius:var(--r);max-width:380px;width:100%;padding:28px 22px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.pop-tick{width:58px;height:58px;border-radius:50%;background:#E9F6EC;color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:30px;font-weight:700}
+.pop-card h3{margin:0 0 8px;font-size:24px}
+.pop-card p{margin:0 0 18px;color:var(--mut)}
+.pop-card .cta{width:100%}
+.form .cta[disabled]{opacity:.7;cursor:wait}
 .paused{display:none;background:#FFF4E5;border:1px solid #F5D6A8;color:#8A4B08;border-radius:10px;padding:14px;margin-bottom:12px;font-weight:600}
 .paused.on{display:block}
 /* questions */
@@ -193,6 +203,7 @@ footer b{color:var(--ink)}
   </div>
   <form class="form" id="trialForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
     <div class="thanks" id="thanks" role="status">Thank you. We have your request and will reply soon.</div>
+    <div class="fail" id="fail" role="alert">Could not send. Please check your internet and try again.</div>
     <div class="paused" id="paused" role="status">Trial requests open again shortly. Please check back soon.</div>
     <h3>Request your free trial</h3>
     <p class="sub">Leave one way for us to reach you.</p>
@@ -217,11 +228,21 @@ footer b{color:var(--ink)}
     <input type="hidden" name="subject" value="New free-trial request: Smart Invoice and Quote Generator">
     <input type="hidden" name="from_name" value="Smart Invoice and Quote Generator website">
     <input type="hidden" name="redirect" value="https://antoraj72-gif.github.io/Invoice-Quote-Maker-Home/?sent=1#trial">
+    <input type="hidden" name="email" id="replyEmail" disabled>
     <div class="hp" aria-hidden="true"><label for="botcheck">Leave empty</label><input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off"></div>
     <button class="cta" type="submit">Get free trial</button>
     <p class="note">Your details come to us by email through Web3Forms, a form service. We use them only to send your trial and answer your questions.</p>
   </form>
 </div></section>
+
+<div class="pop" id="sentPop" role="dialog" aria-modal="true" aria-labelledby="sentTitle">
+  <div class="pop-card">
+    <div class="pop-tick" aria-hidden="true">&#10003;</div>
+    <h3 id="sentTitle">Request Sent</h3>
+    <p id="sentMsg">Thank you. We will contact you soon to start your free trial.</p>
+    <button class="cta" type="button" id="sentOk">OK</button>
+  </div>
+</div>
 
 <section id="questions" aria-labelledby="q-h"><div class="wrap qa">
   <h2 id="q-h">Questions</h2>
@@ -244,17 +265,40 @@ footer b{color:var(--ink)}
 <script>
 (function () {
   var f = document.getElementById('trialForm'), c = document.getElementById('contact'), box = document.getElementById('f-contact');
-  if (/[?&]sent=1/.test(location.search)) document.getElementById('thanks').classList.add('on');
+  var btn = f.querySelector('button[type=submit]'), fail = document.getElementById('fail'), pop = document.getElementById('sentPop'), msg = document.getElementById('sentMsg'), re = document.getElementById('replyEmail');
+  function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()); }
+  function showPop(contact) {
+    msg.textContent = contact ? 'Thank you. We will contact you on ' + contact + ' soon to start your free trial.' : 'Thank you. We will contact you soon to start your free trial.';
+    pop.classList.add('on'); document.getElementById('sentOk').focus();
+  }
+  function hidePop() { pop.classList.remove('on'); }
+  document.getElementById('sentOk').addEventListener('click', hidePop);
+  pop.addEventListener('click', function (e) { if (e.target === pop) hidePop(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hidePop(); });
+  if (/[?&]sent=1/.test(location.search)) { document.getElementById('thanks').classList.add('on'); showPop(''); }
   function valid(v) {
     v = v.trim();
-    var email = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);
     var digits = v.replace(/[\s()+-]/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
-    return email || /^[6-9]\d{9}$/.test(digits);
+    return isEmail(v) || /^[6-9]\d{9}$/.test(digits);
   }
   c.addEventListener('input', function () { if (box.classList.contains('bad') && valid(c.value)) box.classList.remove('bad'); });
   f.addEventListener('submit', function (e) {
-    if (!valid(c.value)) { e.preventDefault(); box.classList.add('bad'); c.focus(); return; }
-    if (f.getAttribute('data-paused') === '1') { e.preventDefault(); document.getElementById('paused').classList.add('on'); }
+    e.preventDefault(); fail.classList.remove('on');
+    if (!valid(c.value)) { box.classList.add('bad'); c.focus(); return; }
+    if (f.getAttribute('data-paused') === '1') { document.getElementById('paused').classList.add('on'); return; }
+    var contact = c.value.trim();
+    if (isEmail(contact)) { re.value = contact; re.disabled = false; } else { re.value = ''; re.disabled = true; }
+    var data = new FormData(f);
+    data.delete('redirect');
+    btn.disabled = true; btn.textContent = 'Sending...';
+    fetch(f.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.success) throw new Error('not sent');
+        f.reset(); re.disabled = true; showPop(contact);
+      })
+      .catch(function () { fail.classList.add('on'); })
+      .then(function () { btn.disabled = false; btn.textContent = 'Get free trial'; });
   });
 })();
 </script>
