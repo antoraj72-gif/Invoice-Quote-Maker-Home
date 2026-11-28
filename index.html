@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action https://formsubmit.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action https://api.web3forms.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Smart Invoice and Quote Generator | GST quotes on WhatsApp for dealers</title>
 <meta name="description" content="For appliance and electronics dealers. Say what the customer wants and a ready GST quotation goes out on WhatsApp. Works offline. Free 14-day trial. Coimbatore, Tamil Nadu.">
@@ -191,7 +191,7 @@ footer b{color:var(--ink)}
       <li><b>Made in Coimbatore, Tamil Nadu.</b></li>
     </ul>
   </div>
-  <form class="form" id="trialForm" action="" data-paused="1" method="POST" novalidate>
+  <form class="form" id="trialForm" action="https://api.web3forms.com/submit" data-paused="1" method="POST" novalidate>
     <div class="thanks" id="thanks" role="status">Thank you. We have your request and will reply soon.</div>
     <div class="paused" id="paused" role="status">Trial requests open again shortly. Please check back soon.</div>
     <h3>Request your free trial</h3>
@@ -213,13 +213,13 @@ footer b{color:var(--ink)}
       <label for="city">City <i>(optional)</i></label>
       <input id="city" name="City" type="text" autocomplete="address-level2">
     </div>
-    <input type="hidden" name="_subject" value="New free-trial request: Smart Invoice and Quote Generator">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="https://antoraj72-gif.github.io/Invoice-Quote-Maker-Home/?sent=1#trial">
-    <div class="hp" aria-hidden="true"><label for="_honey">Leave empty</label><input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="access_key" value="__WEB3FORMS_KEY__">
+    <input type="hidden" name="subject" value="New free-trial request: Smart Invoice and Quote Generator">
+    <input type="hidden" name="from_name" value="Smart Invoice and Quote Generator website">
+    <input type="hidden" name="redirect" value="https://antoraj72-gif.github.io/Invoice-Quote-Maker-Home/?sent=1#trial">
+    <div class="hp" aria-hidden="true"><label for="botcheck">Leave empty</label><input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off"></div>
     <button class="cta" type="submit">Get free trial</button>
-    <p class="note">Your details come to us by email through FormSubmit, a form service. We use them only to send your trial and answer your questions.</p>
+    <p class="note">Your details come to us by email through Web3Forms, a form service. We use them only to send your trial and answer your questions.</p>
   </form>
 </div></section>
 
@@ -254,7 +254,7 @@ footer b{color:var(--ink)}
   c.addEventListener('input', function () { if (box.classList.contains('bad') && valid(c.value)) box.classList.remove('bad'); });
   f.addEventListener('submit', function (e) {
     if (!valid(c.value)) { e.preventDefault(); box.classList.add('bad'); c.focus(); return; }
-    if (f.getAttribute('data-paused') === '1' || !f.getAttribute('action')) { e.preventDefault(); document.getElementById('paused').classList.add('on'); }
+    if (f.getAttribute('data-paused') === '1' || /__WEB3FORMS_KEY__/.test(f.access_key.value)) { e.preventDefault(); document.getElementById('paused').classList.add('on'); }
   });
 })();
 </script>
