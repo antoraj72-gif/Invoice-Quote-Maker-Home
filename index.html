@@ -94,6 +94,8 @@ h2{font-size:clamp(28px,4.4vw,42px)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .thanks{display:none;background:#E9F6EC;border:1px solid #B8E0C2;color:var(--ok);border-radius:10px;padding:14px;margin-bottom:12px;font-weight:600}
 .thanks.on{display:block}
+.paused{display:none;background:#FFF4E5;border:1px solid #F5D6A8;color:#8A4B08;border-radius:10px;padding:14px;margin-bottom:12px;font-weight:600}
+.paused.on{display:block}
 /* questions */
 .qa{max-width:780px}
 .qa details{border-bottom:1px solid var(--line)}
@@ -189,8 +191,9 @@ footer b{color:var(--ink)}
       <li><b>Made in Coimbatore, Tamil Nadu.</b></li>
     </ul>
   </div>
-  <form class="form" id="trialForm" action="https://formsubmit.co/email-removed" method="POST" novalidate>
+  <form class="form" id="trialForm" action="" data-paused="1" method="POST" novalidate>
     <div class="thanks" id="thanks" role="status">Thank you. We have your request and will reply soon.</div>
+    <div class="paused" id="paused" role="status">Trial requests open again shortly. Please check back soon.</div>
     <h3>Request your free trial</h3>
     <p class="sub">Leave one way for us to reach you.</p>
     <div class="field" id="f-contact">
@@ -250,7 +253,8 @@ footer b{color:var(--ink)}
   }
   c.addEventListener('input', function () { if (box.classList.contains('bad') && valid(c.value)) box.classList.remove('bad'); });
   f.addEventListener('submit', function (e) {
-    if (!valid(c.value)) { e.preventDefault(); box.classList.add('bad'); c.focus(); }
+    if (!valid(c.value)) { e.preventDefault(); box.classList.add('bad'); c.focus(); return; }
+    if (f.getAttribute('data-paused') === '1' || !f.getAttribute('action')) { e.preventDefault(); document.getElementById('paused').classList.add('on'); }
   });
 })();
 </script>
