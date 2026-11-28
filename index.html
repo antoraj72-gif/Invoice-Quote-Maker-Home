@@ -3,131 +3,258 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<title>Invoice and Quote Maker – GST quotes and invoices in one sentence</title>
-<meta name="description" content="Say it. Quote it. Bill it – in one tap. Offline GST quotes and invoices for dealers, in English, Tanglish and Tamil, with Tally export. Your data stays on your phone.">
-<meta property="og:title" content="Invoice and Quote Maker">
-<meta property="og:description" content="Say it. Quote it. Bill it – in one tap. GST quotes and invoices for dealers.">
-<meta property="og:image" content="img/quote.webp">
-<meta name="theme-color" content="#3730A3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action https://formsubmit.co">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Smart Invoice and Quote Generator | GST quotes on WhatsApp for dealers</title>
+<meta name="description" content="For appliance and electronics dealers. Say what the customer wants and a ready GST quotation goes out on WhatsApp. Works offline. Free 14-day trial. Coimbatore, Tamil Nadu.">
+<meta name="theme-color" content="#1D4ED8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smart Invoice and Quote Generator">
+<meta property="og:description" content="GST quotations on WhatsApp, just by speaking. Free 14-day trial for dealers.">
+<meta property="og:url" content="https://antoraj72-gif.github.io/Invoice-Quote-Maker-Home/">
+<meta property="og:image" content="https://antoraj72-gif.github.io/Invoice-Quote-Maker-Home/img/customer-quote.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-:root{--ac:#3730A3;--ac-d:#1E1B4B;--ac2:#F59E0B;--soft:#EEEDFB;--ink:#1F2133;--mut:#5F6275;--line:#E3E2EF;--bg:#F7F7FB}
+:root{--bg:#FAFAF7;--paper:#FFFFFF;--ink:#16181D;--mut:#565B66;--line:#E4E4DE;--ac:#1D4ED8;--ac-d:#1A3FAE;--acSoft:#E8EEFC;--ok:#166534;--bad:#B42318;--r:14px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Tamil",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:13px 20px;font-weight:700;text-decoration:none;min-height:48px;font-size:16px}
-.btn.pri{background:var(--ac2);color:var(--ink)}
-.btn.out{color:#fff;border:1.5px solid rgba(255,255,255,.45)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
-.nav{position:sticky;top:0;z-index:10;background:rgba(30,27,75,.94)}
-.nav .wrap{display:flex;align-items:center;gap:10px;height:58px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;flex:1;min-width:0}
-.brand svg{width:32px;height:32px;flex:none}.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav .btn{padding:8px 14px;min-height:40px;font-size:14px}
-.hero{background:radial-gradient(circle at 85% -10%,#4F46E5 0,var(--ac) 40%,var(--ac-d) 100%);color:#fff;padding:48px 0 56px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
-h1{font-size:clamp(34px,6vw,54px);line-height:1.08;margin:0 0 14px;letter-spacing:-.5px}
-h1 em{font-style:normal;color:#FBBF24}
-.lead{font-size:clamp(17px,2.3vw,20px);color:#DDDBFB;max-width:540px;margin:0 0 24px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;color:#C7C4F5;font-size:14px}.trust b{color:#fff}
-.phone{justify-self:center;width:min(280px,74vw);border-radius:32px;padding:9px;background:#0F0D2E;box-shadow:0 28px 70px rgba(0,0,0,.45)}
-.phone img{display:block;width:100%;border-radius:24px}
-section{padding:56px 0}
-h2{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 24px;letter-spacing:-.3px}
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-.feat .i{font-size:26px;line-height:1}
-.feat h3{margin:10px 0 4px;font-size:18px}
-.feat p{margin:0;color:var(--mut);font-size:15.5px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;margin-bottom:28px}
-.step{display:flex;gap:12px;align-items:flex-start}
-.step::before{counter-increment:s;content:counter(s);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800}
-.step p{margin:4px 0 0;color:var(--mut);font-size:15.5px}.step b{color:var(--ink)}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.shots img{width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 26px rgba(31,33,51,.1);background:#fff}
-.start{background:var(--ac-d);color:#fff;text-align:center}
-.start .big{font-size:clamp(28px,5vw,40px);font-weight:800;margin:0 0 6px}.start .big span{color:#FBBF24}
-.start p{color:#C7C4F5;margin:0 auto 22px;max-width:620px}
-.inst{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left;margin-top:8px}
-.dev{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.dev h3{margin:0;font-size:18px}.dev p{margin:0;color:#DDDBFB;font-size:15px;flex:1}
-.dev .btn{align-self:flex-start}
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";color:var(--ac);font-size:22px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{margin:0 0 16px;color:var(--mut)}
-footer{background:var(--ac-d);color:#B9B6EE;font-size:14px;padding:22px 0;text-align:center}
-@media (max-width:860px){.hero .wrap,.feats,.steps,.inst{grid-template-columns:1fr}.shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.shots img{border-radius:10px}section{padding:44px 0}}
-@media (max-width:420px){.nav .btn{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Tamil",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--ac)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.12;margin:0}
+p{margin:0}
+img{max-width:100%;height:auto}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.96);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;flex:1;min-width:0}
+.brand svg{width:30px;height:30px;flex:none}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab{font-weight:600;text-decoration:none;color:var(--mut);padding:8px 4px}
+.tab:hover{color:var(--ink)}
+/* the one main action */
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ac);color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:var(--r);padding:15px 26px;font-size:17px;min-height:52px;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.cta:hover{background:var(--ac-d)}.cta:active{transform:translateY(1px) scale(.99)}
+.top .cta{padding:9px 16px;min-height:42px;font-size:15px}
+/* hero: split, text left, real app screen right */
+.hero{padding:40px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,6.4vw,60px);max-width:13ch}
+.hero p{color:var(--mut);font-size:clamp(17px,2.2vw,20px);margin:16px 0 26px;max-width:40ch}
+.shot{margin:0;justify-self:center;width:min(300px,78vw);border-radius:30px;padding:9px;background:#16181D;box-shadow:0 24px 60px rgba(22,24,29,.22)}
+.shot img{display:block;width:100%;border-radius:22px}
+section{padding:60px 0}
+h2{font-size:clamp(28px,4.4vw,42px)}
+.lede{color:var(--mut);font-size:18px;margin-top:12px;max-width:60ch}
+/* customer gets: split, image left */
+.gets .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.paper{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:0 18px 44px rgba(22,24,29,.10)}
+.paper img{display:block;width:100%;border-radius:8px}
+.paper figcaption{font-size:14px;color:var(--mut);padding:10px 6px 2px}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.ticks li{padding-left:30px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:var(--acSoft)}
+.ticks li::after{content:"";position:absolute;left:6px;top:10px;width:6px;height:9px;border:solid var(--ac);border-width:0 2px 2px 0;transform:rotate(40deg)}
+/* steps: numbered row on a rule, no cards */
+.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s;border-top:2px solid var(--ink);padding-top:22px}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;font-size:44px;font-weight:800;color:var(--ac);line-height:1;margin-bottom:10px}
+.steps b{display:block;font-size:19px;margin-bottom:4px}
+.steps span{color:var(--mut)}
+/* why: list with dividers next to a screen */
+.why .wrap{display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:start}
+.rows{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:minmax(0,15ch) 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rows b{font-size:17px}
+.rows span{color:var(--mut)}
+.why .shot{width:100%;position:sticky;top:84px}
+/* trial request: the form */
+.trial{background:var(--ink);color:#F4F4F1}
+.trial .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.trial h2{color:#fff}
+.trial .lede{color:#C9CBD1}
+.trial .facts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;color:#E6E7EA}
+.trial .facts b{color:#fff}
+.form{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.form h3{font-size:22px;margin-bottom:6px}
+.form .sub{color:var(--mut);font-size:15px;margin-bottom:12px}
+.field{margin-top:14px}
+.field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field label i{font-style:normal;font-weight:400;color:var(--mut)}
+.field input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid #C9CCD3;border-radius:10px;background:#fff;color:var(--ink);min-height:50px}
+.field input:focus{border-color:var(--ac);outline:none;box-shadow:0 0 0 3px var(--acSoft)}
+.field .err{display:none;color:var(--bad);font-size:14px;margin-top:6px}
+.field.bad input{border-color:var(--bad)}.field.bad .err{display:block}
+.form .cta{width:100%;margin-top:20px}
+.note{font-size:13.5px;color:var(--mut);margin-top:12px}
+.alt{font-size:15px;margin-top:14px;text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.thanks{display:none;background:#E9F6EC;border:1px solid #B8E0C2;color:var(--ok);border-radius:10px;padding:14px;margin-bottom:12px;font-weight:600}
+.thanks.on{display:block}
+/* questions */
+.qa{max-width:780px}
+.qa details{border-bottom:1px solid var(--line)}
+.qa details:first-of-type{border-top:1px solid var(--line);margin-top:24px}
+.qa summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-weight:700;font-size:18px;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:26px;color:var(--ac);font-weight:400}
+.qa details[open] summary::after{content:"\2212"}
+.qa details p{color:var(--mut);padding:0 0 18px}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{color:var(--ink)}
+/* mobile: every split stacks, image after text; steps stack */
+@media (max-width:860px){
+  .hero{padding:24px 0 36px}
+  .hero .wrap,.gets .wrap,.why .wrap,.trial .wrap{grid-template-columns:1fr;gap:28px}
+  .gets .paper{order:2}
+  .steps{grid-template-columns:1fr;gap:20px}
+  .why .shot{display:none}
+  .hero .shot{width:min(280px,74vw)}
+  .hero .shot img{aspect-ratio:390/560;object-fit:cover;object-position:top}
+  .rows li{grid-template-columns:1fr;gap:2px}
+  section{padding:44px 0}
+}
+@media (max-width:420px){.tab{display:none}.top .cta{padding:8px 12px;font-size:14px}}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Main"><div class="wrap">
-  <a class="brand" href="#top" aria-label="Invoice and Quote Maker home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#3730A3"/><g transform="translate(6 6) scale(.75)"><path d="M10 6h22l6 6v26a4 4 0 0 1-4 4H22l-7 6v-6h-5a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#fff"/><path d="M14 16h18M14 22h18M14 28h11" stroke="#3730A3" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="31" r="7" fill="#F59E0B"/><path d="M31 31l2.2 2.2L37.5 29" stroke="#1F2133" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></svg><span>Invoice and Quote Maker</span></a>
-  <a class="btn pri" href="#start">Free trial</a>
-</div></nav>
-
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <h1>Say it. Quote it.<br><em>Bill it – in one tap.</em></h1>
-    <p class="lead">GST quotes and invoices for dealers – from one sentence in English, Tanglish or Tamil. Share on WhatsApp, send to Tally. No laptop, no sign-up.</p>
-    <div class="ctas"><a class="btn pri" href="#start">Start the 14-day free trial</a><a class="btn out" href="#how">How it works</a></div>
-    <div class="trust"><span><b>Offline</b> – data stays on your phone</span><span>Android · iPhone · Windows · Mac</span></div>
-  </div>
-  <div class="phone"><img src="img/quote.webp" width="390" height="844" alt="App screen: the customer's request typed as one sentence, with the Speak button"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Smart Invoice and Quote Generator, home">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#1D4ED8"/><g transform="translate(6 6) scale(.75)"><path d="M10 6h22l6 6v26a4 4 0 0 1-4 4H22l-7 6v-6h-5a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#fff"/><path d="M14 16h18M14 22h18M14 28h11" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round"/></g></svg>
+    <span>Smart Invoice and Quote Generator</span>
+  </a>
+  <a class="tab" href="#how">How it works</a>
+  <a class="tab" href="#questions">Questions</a>
+  <a class="cta" href="#trial">Get free trial</a>
 </div></header>
 
-<main>
-<section aria-labelledby="f-h"><div class="wrap">
-  <h2 id="f-h">What it does</h2>
-  <div class="feats">
-    <div class="feat"><div class="i">🎤</div><h3>Speak or type one sentence</h3><p>“Ravi ku rendu split AC 1.5 ton, installation, 1000 discount each” – items, prices and discounts filled in from your price list.</p></div>
-    <div class="feat"><div class="i">🧮</div><h3>GST done right</h3><p>CGST + SGST or IGST picked automatically, exact to the paisa, with “How I did it” for every rupee.</p></div>
-    <div class="feat"><div class="i">📄</div><h3>Quote → invoice in one tap</h3><p>Simple one-page quote, or an Advanced quotation with covering letter and annexures. Tax invoice with one tap.</p></div>
-    <div class="feat"><div class="i">📲</div><h3>WhatsApp-ready PDFs</h3><p>Your logo, GSTIN and UPI QR code on every page. Payment reminders in one tap.</p></div>
-    <div class="feat"><div class="i">🧾</div><h3>Tally, BUSY &amp; Excel</h3><p>Invoices go straight into Tally, a ready sheet for BUSY, or Excel / CSV for any other software or your CA – with HSN and GST totals.</p></div>
-    <div class="feat"><div class="i">🔒</div><h3>Private and locked</h3><p>Works offline. No account, no server, no tracking. Opens only with your fingerprint or unlock key.</p></div>
+<main id="top">
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <div>
+    <h1 id="h1">GST quotations on WhatsApp, just by speaking.</h1>
+    <p>For appliance and electronics dealers. Say what the customer wants, and a ready GST quote goes out. Works offline.</p>
+    <a class="cta" href="#trial">Get free trial</a>
+  </div>
+  <figure class="shot"><img src="img/quote.webp" width="390" height="844" alt="The app on a phone: the customer's request typed as one sentence, with a Speak button"></figure>
+</div></section>
+
+<section class="gets" aria-labelledby="gets-h"><div class="wrap">
+  <figure class="paper"><img src="img/customer-quote.webp" width="1075" height="912" loading="lazy" alt="A finished GST quotation PDF with items, CGST and SGST, total and terms"><figcaption>This is what your customer receives on WhatsApp. Sample with made-up details.</figcaption></figure>
+  <div>
+    <h2 id="gets-h">A quotation that looks like a big company's.</h2>
+    <p class="lede">Your logo, your terms, your GSTIN. The customer gets a clean PDF, not a photo of a handwritten slip.</p>
+    <ul class="ticks">
+      <li>GST worked out for you, item by item, with the total in words</li>
+      <li>Your bank details and UPI QR code on the page</li>
+      <li>One tap turns the quote into a tax invoice when they say yes</li>
+    </ul>
   </div>
 </div></section>
 
-<section id="how" aria-labelledby="h-h" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
-  <h2 id="h-h">How it works</h2>
-  <div class="steps">
-    <div class="step"><div><b>Add your price list</b><p>Excel or CSV, once – or start with the sample list.</p></div></div>
-    <div class="step"><div><b>Say the quote</b><p>Check the preview – nothing is saved until you tap Save.</p></div></div>
-    <div class="step"><div><b>Share, bill, send to Tally</b><p>WhatsApp the PDF, make the invoice, export to Tally.</p></div></div>
-  </div>
-  <div class="shots">
-    <img src="img/quote.webp" width="390" height="844" loading="lazy" alt="Say or type the request">
-    <img src="img/how.webp" width="390" height="844" loading="lazy" alt="Totals with GST and How I did it">
-    <img src="img/bills.webp" width="390" height="844" loading="lazy" alt="Quotes, invoices and unpaid amounts">
-  </div>
+<section id="how" aria-labelledby="how-h" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <h2 id="how-h">Start in three steps</h2>
+  <ol class="steps">
+    <li><b>Ask for your trial</b><span>Leave your email or WhatsApp number below. We send your free 14-day access.</span></li>
+    <li><b>Install on your phone</b><span>Open the link we send. It installs like an app, without the Play Store.</span></li>
+    <li><b>Say your first quote</b><span>Try the sample price list, or add your own Excel price list.</span></li>
+  </ol>
 </div></section>
 
-<section class="start" id="start" aria-labelledby="s-h"><div class="wrap">
-  <h2 id="s-h" class="big">Free for <span>14 days</span></h2>
-  <p>Install the app, tap <b>Set up this device</b> and send your Device ID to get your 14-day unlock key. After that, one key per device – ask for the current price.</p>
-  <div class="inst">
-    <div class="dev"><h3>🤖 Android</h3><p>Open in <b>Chrome</b> → tap <b>Install</b>. Opened from WhatsApp? Tap ⋮ → Open in Chrome first.</p><a class="btn pri" href="https://antoraj72-gif.github.io/Invoice-Quote-Maker/?install">Install on Android</a></div>
-    <div class="dev"><h3>🍎 iPhone</h3><p>Open in <b>Safari</b> → <b>Share</b> → <b>Add to Home Screen</b>.</p><a class="btn pri" href="https://antoraj72-gif.github.io/Invoice-Quote-Maker/">Open in Safari</a></div>
-    <div class="dev"><h3>💻 Windows / Mac</h3><p>Open in <b>Chrome</b> or <b>Edge</b> → click the install icon in the address bar.</p><a class="btn pri" href="https://antoraj72-gif.github.io/Invoice-Quote-Maker/">Open the app</a></div>
+<section class="why" aria-labelledby="why-h"><div class="wrap">
+  <div>
+    <h2 id="why-h">Why dealers use it</h2>
+    <ul class="rows">
+      <li><b>No typing</b><span>Speak or type one line in English, Tanglish or Tamil. Items and prices come from your own price list.</span></li>
+      <li><b>No GST mistakes</b><span>CGST and SGST, or IGST for other states, worked out for you. Tap "How I did it" to see every step.</span></li>
+      <li><b>Get paid sooner</b><span>See unpaid bills and send a polite WhatsApp reminder in one tap.</span></li>
+      <li><b>Easy for your accountant</b><span>Send invoices to Tally, a ready sheet for BUSY, or Excel for any other software.</span></li>
+      <li><b>Your data stays yours</b><span>Works without internet. Customer details stay on your phone. No account, no tracking.</span></li>
+    </ul>
   </div>
+  <figure class="shot"><img src="img/how.webp" width="390" height="844" loading="lazy" alt="The app showing the quote total with CGST, SGST and the How I did it breakdown"></figure>
 </div></section>
 
-<section aria-labelledby="q-h"><div class="wrap" style="max-width:780px">
+<section class="trial" id="trial" aria-labelledby="trial-h"><div class="wrap">
+  <div>
+    <h2 id="trial-h">Get your free 14-day trial</h2>
+    <p class="lede">Tell us where to send it. We reply with your trial access and simple install steps.</p>
+    <ul class="facts">
+      <li><b>No sign-up, no card.</b> You only share an email or WhatsApp number.</li>
+      <li><b>Every feature</b> is open during the trial.</li>
+      <li><b>Price shared on request,</b> no obligation.</li>
+      <li><b>Made in Coimbatore, Tamil Nadu.</b></li>
+    </ul>
+  </div>
+  <form class="form" id="trialForm" action="https://formsubmit.co/email-removed" method="POST" novalidate>
+    <div class="thanks" id="thanks" role="status">Thank you. We have your request and will reply soon.</div>
+    <h3>Request your free trial</h3>
+    <p class="sub">Leave one way for us to reach you.</p>
+    <div class="field" id="f-contact">
+      <label for="contact">Email or WhatsApp number</label>
+      <input id="contact" name="Email or WhatsApp" type="text" inputmode="email" autocomplete="email" required aria-describedby="contact-err">
+      <div class="err" id="contact-err">Please enter an email (like name@gmail.com) or a 10-digit mobile number.</div>
+    </div>
+    <div class="field">
+      <label for="name">Your name <i>(optional)</i></label>
+      <input id="name" name="Name" type="text" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="shop">Shop or business name <i>(optional)</i></label>
+      <input id="shop" name="Shop" type="text" autocomplete="organization">
+    </div>
+    <div class="field">
+      <label for="city">City <i>(optional)</i></label>
+      <input id="city" name="City" type="text" autocomplete="address-level2">
+    </div>
+    <input type="hidden" name="_subject" value="New free-trial request: Smart Invoice and Quote Generator">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://antoraj72-gif.github.io/Invoice-Quote-Maker-Home/?sent=1#trial">
+    <div class="hp" aria-hidden="true"><label for="_honey">Leave empty</label><input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off"></div>
+    <button class="cta" type="submit">Get free trial</button>
+    <p class="note">Your details come to us by email through FormSubmit, a form service. We use them only to send your trial and answer your questions.</p>
+    <p class="alt">Prefer email? Write to <a href="mailto:email-removed?subject=Free%20trial%20request&amp;body=Hi%2C%20I%20would%20like%20the%20free%2014-day%20trial.%0AName%3A%20%0AShop%3A%20%0ACity%3A%20">email-removed</a></p>
+  </form>
+</div></section>
+
+<section id="questions" aria-labelledby="q-h"><div class="wrap qa">
   <h2 id="q-h">Questions</h2>
-  <details><summary>Is my data safe?</summary><p>Yes. Customers, prices and bills stay only on your device – no account, no server. Nothing leaves it unless you share a PDF, open WhatsApp or send to Tally on your own computer.</p></details>
-  <details><summary>Does it work without internet?</summary><p>Yes. After the first open, quotes, PDFs and invoices all work offline. Updates arrive by themselves when you are online.</p></details>
-  <details><summary>Does it work with Tally?</summary><p>Yes. Invoices become Sales vouchers in TallyPrime or Tally.ERP 9 with CGST/SGST or IGST and the customer’s GSTIN. Import a Tally file from any phone, or send straight in on the Tally computer – even automatically.</p></details>
-  <details><summary>Can I use Tamil and my own price list?</summary><p>Yes. Speak or type in Tamil, Tanglish or English, and add your own Excel or CSV price list – your own column names work.</p></details>
+  <details><summary>Is it easy for my staff?</summary><p>Yes. They speak or type what the customer wants, check the preview and tap Save. Nothing is saved until they tap Save.</p></details>
+  <details><summary>What if a bill has a mistake?</summary><p>You see a preview before anything is saved. A quote can be edited until it becomes an invoice, and "How I did it" shows how every amount was worked out.</p></details>
+  <details><summary>Does it work without internet?</summary><p>Yes. After the first open, quotes, PDFs and invoices all work offline. Sharing on WhatsApp needs internet as usual.</p></details>
+  <details><summary>Does it work with Tally or BUSY?</summary><p>Yes. Invoices go into Tally as sales entries with GST and the customer's GSTIN. BUSY gets a ready sales sheet, and any other software or your CA gets an Excel file.</p></details>
+  <details><summary>Does it make e-way bills or e-invoices?</summary><p>Not yet. It makes GST quotations and tax invoices. E-way bills and e-invoice IRN still need the government portal.</p></details>
+  <details><summary>Can I use my own price list and Tamil?</summary><p>Yes. Add your own Excel or CSV price list, and speak or type in Tamil, Tanglish or English.</p></details>
+  <details><summary>How do I install it?</summary><p>Open the link we send. On Android, use Chrome and tap Install. On iPhone, use Safari, then Share and Add to Home Screen. On a laptop, use Chrome or Edge and click the install icon. It appears on your phone as "Quote Maker".</p></details>
+  <details><summary>Who do I contact if something goes wrong?</summary><p>Email <a href="mailto:email-removed">email-removed</a>. We are in Coimbatore, Tamil Nadu.</p></details>
 </div></section>
 </main>
 
-<footer><div class="wrap">Invoice and Quote Maker · © 2026 antoraj72-gif · All rights reserved · Screens show made-up data.</div></footer>
+<footer><div class="wrap">
+  <span><b>Smart Invoice and Quote Generator</b> · Coimbatore, Tamil Nadu</span>
+  <span><a href="mailto:email-removed">email-removed</a></span>
+  <span>© 2026 antoraj72-gif · All rights reserved</span>
+</div></footer>
+
+<script>
+(function () {
+  var f = document.getElementById('trialForm'), c = document.getElementById('contact'), box = document.getElementById('f-contact');
+  if (/[?&]sent=1/.test(location.search)) document.getElementById('thanks').classList.add('on');
+  function valid(v) {
+    v = v.trim();
+    var email = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v);
+    var digits = v.replace(/[\s()+-]/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+    return email || /^[6-9]\d{9}$/.test(digits);
+  }
+  c.addEventListener('input', function () { if (box.classList.contains('bad') && valid(c.value)) box.classList.remove('bad'); });
+  f.addEventListener('submit', function (e) {
+    if (!valid(c.value)) { e.preventDefault(); box.classList.add('bad'); c.focus(); }
+  });
+})();
+</script>
 </body>
 </html>
